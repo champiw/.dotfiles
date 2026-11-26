@@ -48,6 +48,7 @@ local lsp_servers = {
 
 	"html",
 	"cssls",
+	"yamlls",
 	"tailwindcss",
 	"svelte",
 

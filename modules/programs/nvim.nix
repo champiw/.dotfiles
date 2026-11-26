@@ -8,6 +8,7 @@
 			lua-language-server
 
 			vscode-langservers-extracted
+			yaml-language-server
 			tailwindcss-language-server
 			svelte-language-server
 			typescript
