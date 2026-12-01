@@ -35,6 +35,27 @@
         "type": "github"
       }
     },
+    "maccel": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792523697,
+        "narHash": "sha256-pZ69LQOIzqGS6oXX3dpWY3t67+R0zpsjjVUL4ZdYE9A=",
+        "owner": "chrisheib",
+        "repo": "maccel",
+        "rev": "0d16625d24f3b8c3d1d82d839599f5bd3be1852c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "chrisheib",
+        "repo": "maccel",
+        "rev": "0d16625d24f3b8c3d1d82d839599f5bd3be1852c",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1794537146,
@@ -116,6 +137,7 @@
       "inputs": {
         "home-manager": "home-manager",
         "lastbox": "lastbox",
+        "maccel": "maccel",
         "nixpkgs": "nixpkgs",
         "nixpkgs-qt": "nixpkgs-qt",
         "noctalia": "noctalia"

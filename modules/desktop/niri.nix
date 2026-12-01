@@ -73,7 +73,7 @@
         }
 	mouse {
           accel-profile "flat"
-          accel-speed -0.1
+          accel-speed 0.0
         }
         focus-follows-mouse
       }

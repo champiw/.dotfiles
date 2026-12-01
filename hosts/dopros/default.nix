@@ -7,6 +7,7 @@
     ./hardware.nix
     ../../modules/hardware/pipewire.nix
     ../../modules/hardware/nvidia-gpu.nix
+	../../modules/hardware/maccel.nix
 
     # Base modules
     ../../modules/base
