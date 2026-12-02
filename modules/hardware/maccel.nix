@@ -7,18 +7,29 @@
     enableCli = true;
 
     parameters = {
-      mode = "linear";
+	  mode = "synchronous";
 
-      # common
-      sensMultiplier = 1.0;
-      yxRatio = 1.0;
-      inputDpi = 1200.0;
+      # Common
+      sensMultiplier = 0.9;
+      yxRatio = 0.9;
+      inputDpi = 1600.0;
       angleRotation = 0.0;
 
-      # linear curve
+      # Synchronous
+      gamma = 1.0;
+      smooth = 0.7;
+      motivity = 1.6;
+      syncSpeed = 5.0;
+
+      # Natural
+      decayRate = 0.3;
+      limit = 1.5;
+
+      # Linear
       acceleration = 0.3;
-      offset = 2.0;
       outputCap = 2.0;
+
+      offset = 3.0;
     };
   };
 
