@@ -11,7 +11,7 @@
 
       # Common
       sensMultiplier = 0.9;
-      yxRatio = 0.9;
+      yxRatio = 1.0;
       inputDpi = 1600.0;
       angleRotation = 0.0;
 
