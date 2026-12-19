@@ -42,6 +42,39 @@
 
   # Niri configuration (home manager)
   home-manager.users.champi = {
+    home.packages = [ pkgs.quickshell ];
+
+    xdg.configFile."quickshell/gray-overlay/shell.qml".text = ''
+      import QtQuick
+      import Quickshell
+      import Quickshell.Wayland
+
+      ShellRoot {
+        Variants {
+          model: Quickshell.screens
+
+          delegate: PanelWindow {
+            required property var modelData
+            screen: modelData
+            color: "transparent"
+            mask: Region {}
+
+            WlrLayershell.layer: WlrLayer.Overlay
+            WlrLayershell.namespace: "gray-overlay"
+            WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+            WlrLayershell.exclusionMode: ExclusionMode.Ignore
+
+            anchors {
+              top: true
+              bottom: true
+              left: true
+              right: true
+            }
+          }
+        }
+      }
+    '';
+
     xdg.configFile."niri/config.kdl".text = ''
       prefer-no-csd
 
@@ -58,6 +91,16 @@
       layer-rule {
         match namespace="^noctalia-overview*"
         place-within-backdrop true
+      }
+
+      // Desaturate the whole screen while the grayscale overlay is running
+      layer-rule {
+        match namespace="^gray-overlay$"
+        background-effect {
+          xray false
+          blur false
+          saturation 0
+        }
       }
 
       // Input
@@ -134,6 +177,7 @@
 
         // System control
         Alt+Shift+P { power-off-monitors; }
+        Alt+Shift+G { spawn-sh "${pkgs.procps}/bin/pkill -f -- '/bin/quickshell -c [g]ray-overlay' || ${pkgs.quickshell}/bin/qs -c gray-overlay"; }
         
         // Window actions
         Alt+Q { close-window; }
