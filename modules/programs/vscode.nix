@@ -18,8 +18,6 @@
           esbenp.prettier-vscode
           svelte.svelte-vscode
           bradlc.vscode-tailwindcss
-          github.copilot
-          github.copilot-chat
 		  ms-vscode-remote.remote-ssh
         ];
 
